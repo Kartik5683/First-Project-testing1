@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08051b">
+<title>A New Year Thank You — Kartik Patil</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 15%,#32205e 0%,#100b2a 48%,#05040e 100%);color:#fff;font-family:Georgia,'Times New Roman',serif;display:grid;place-items:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.card{position:relative;z-index:2;width:min(90vw,520px);padding:38px 25px 32px;text-align:center;border:1px solid rgba(255,220,150,.35);border-radius:26px;background:linear-gradient(145deg,rgba(35,22,68,.86),rgba(10,8,30,.9));box-shadow:0 0 60px #b879ff26, inset 0 0 30px #fff1;backdrop-filter:blur(9px);animation:rise 1.1s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:4px;color:#f5cf83;text-transform:uppercase}
+h1{font-size:clamp(38px,10vw,62px);line-height:1.02;margin:17px 0 12px;color:#ffe5a6;text-shadow:0 0 24px #ffc85c70}
+.year{font:700 22px Arial,sans-serif;letter-spacing:9px;color:#e8c5ff}
+.line{height:1px;width:65%;margin:25px auto;background:linear-gradient(90deg,transparent,#e9c77b,transparent)}
+p{font:16px/1.75 Arial,sans-serif;color:#eee8ff;margin:12px 0}
+.name{font-size:24px;color:#ffd98b;font-style:italic;margin:15px 0 5px}
+.sign{font:12px Arial,sans-serif;letter-spacing:2px;color:#c9b8ec;margin-top:28px;text-transform:uppercase}
+.heart{color:#ff8da8;font-size:18px}
+.small{font:10px Arial,sans-serif;color:#9f91bd;margin-top:22px;letter-spacing:1px}
+#used{display:none}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main class="card" id="main">
+<div class="eyebrow">A little note from the heart</div>
+<h1>Thank<br> You!</h1>
+<div class="year">HAPPY NEW YEAR 2027</div>
+<div class="line"></div>
+<div class="name" id="recipient">Dear Someone Special,</div>
+<p>As a new year begins, I just want to say<br>
+thank you for being a part of my journey.<br>
+May your year be filled with happiness,<br>
+good health, success and beautiful moments.</p>
+<p class="heart">Wishing you a magical 2027 ✨</p>
+<div class="sign">With gratitude · Kartik Patil</div>
+<div class="small">MADE WITH ❤️ FOR YOU</div>
+</main>
+<main class="card" id="used">
+<h1 style="font-size:38px">This surprise<br>has been opened ✨</h1>
+<p>This little New Year message has already been viewed on this browser.</p>
+<div class="sign">— Kartik Patil</div>
+</main>
+<script>
+const params=new URLSearchParams(location.search);
+const who=(params.get('to')||'Someone Special').replace(/[<>]/g,'').slice(0,40);
+document.getElementById('recipient').textContent='Dear '+who+',';
+const key='kartik_newyear_2027_opened';
+if(localStorage.getItem(key)){document.getElementById('main').style.display='none';document.getElementById('used').style.display='block'}
+else{localStorage.setItem(key,'yes')}
+const c=document.getElementById('sky'),ctx=c.getContext('2d');let w,h,particles=[];
+function resize(){w=c.width=innerWidth;h=c.height=innerHeight}addEventListener('resize',resize);resize();
+function burst(){let x=Math.random()*w,y=Math.random()*h*.65, hue=Math.random()*360;for(let i=0;i<55;i++){let a=Math.PI*2*i/55,s=1+Math.random()*3;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*30,hue})}}
+function draw(){ctx.clearRect(0,0,w,h);if(Math.random()<.045)burst();particles=particles.filter(p=>p.life>0);for(const p of particles){ctx.fillStyle=`hsla(${p.hue},100%,70%,${p.life/85})`;ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill();p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.life--}requestAnimationFrame(draw)}draw();
+</script>
+</body>
+</html>
